@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Telco Churn Prediction</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #667eea, #764ba2); display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 35px; width: 400px; border-radius: 15px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); }
+        h2 { text-align: center; color: #333; }
+        input { width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #667eea; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; }
+        .result { margin-top: 20px; padding: 15px; border-radius: 8px; text-align: center; font-weight: bold; }
+        .success { background: #e6fffa; color: #065f46; }
+        .danger { background: #ffe6e6; color: #9b1c1c; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Telco Customer Churn</h2>
+
+    <form action="{{ url_for('predict') }}" method="POST">
+        <input type="number" name="Tenure Months" placeholder="Tenure Months" required>
+        <input type="number" step="any" name="Monthly Charges" placeholder="Monthly Charges" required>
+        <input type="number" step="any" name="Total Charges" placeholder="Total Charges" required>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction_text %}
+        <div class="result {% if 'Not' in prediction_text %} success {% else %} danger {% endif %}">
+            {{ prediction_text }}
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
